@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="stylesheet" href="css/part.css" />
-    <title>association al amal</title>
+    <title>AIAIS</title>
     <style>
       * {
   padding: 0;
@@ -16,11 +16,14 @@
 body {
   font-family: "Poppins", sans-serif;
 }
+a{
+  text-decoration: none;
+}
 
 .header {
   display: flex;
   justify-content: space-between;
-  background-color: #204f01;
+  background-color: #a2140f;
   top: 0;
   left: 0;
   width: 100%;
@@ -59,17 +62,68 @@ body {
 }
 
 .navbar {
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px 0 0;
-  z-index: 100;
-  background-color: white;
+  padding: 10px 40px 10px 30px;
+  z-index: 1000;
+  width: 100% !important;
+  margin: 0 !important;
+  left: 0;
+  right: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  transition: all 0.35s ease;
+  position: sticky;
+  top: 20px;
+  box-sizing: border-box;
+}
+
+.navbar.sticky {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: translateX(0) !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 8px 40px;
+  background: white !important;
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.navbar.sticky .nav-links a {
+  color: #1f2430 !important;
+}
+
+.navbar.sticky .nav-links a:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #1f2430 !important;
+}
+
+.navbar.sticky .second-button {
+  border-color: #1f2430 !important;
+}
+
+.navbar.sticky .second-button a {
+  color: #1f2430 !important;
+}
+
+.navbar.sticky .second-button:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: #1f2430 !important;
 }
 
 .navbar .logo {
-  width: 300px;
-  height: 100px;
+  width: 250px;
+  height: 80px;
   overflow: hidden;
 }
 
@@ -79,12 +133,25 @@ body {
   object-fit: cover;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .nav-links a {
   text-decoration: none;
-  padding: 0 5px;
-  color: black;
+  padding: 8px 16px;
+  color: white;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
 .nav-buttons {
@@ -98,33 +165,42 @@ body {
 }
 
 .first-button {
-  background-color: #c81813;
-  padding: 8px 20px;
-  border-radius: 20px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  padding: 10px 24px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .first-button:hover {
-  background-color: #a2140f;
-  transform: scale(103%);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
   cursor: pointer;
 }
 .first-button a {
   color: #fff;
+  font-weight: 600;
 }
 
 .second-button {
-  border: 1px solid #204f01;
-  padding: 8px 20px;
-  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 24px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .second-button:hover {
-  transform: scale(103%);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
   cursor: pointer;
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .second-button a {
-  color: #204f01;
+  color: white;
+  font-weight: 500;
 }
 
 .hamburger-menu {
@@ -141,12 +217,15 @@ body {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   transition: left 0.3s ease-in-out;
   z-index: 1000;
-  display: flex;
+  display: flex !important;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-
+.header .date-time {
+  color: #fff;
+  font-size: 14px;
+}
 .side-menu a {
   text-decoration: none;
   color: #333;
@@ -338,47 +417,136 @@ body {
 .experience-statement p {
   margin-bottom: 20px;
 }
+/* ========================== */
 
-@media only screen and (max-width: 900px){
-    .info-card {
-        flex-direction: column; /* Stack image and text content vertically */
-        align-items: center; /* Center align items */
-      }
-    
-      .info-card img {
-        max-width: 100%; /* Make the image take full width */
-      }
-    
-      .text-content {
-        padding-left: 0; /* Remove left padding */
-        padding-top: 20px; /* Add some top padding for spacing */
-        text-align: center; /* Center align text content */
-      }
-    
-      .section2 .info-card,
-      .section3 .info-card {
-        flex-direction: column; /* Stack image and text content vertically */
-      }
-      .section2, .section3{
-        padding: 0 !important;
-      }
-      .section2 .info-card img,
-      .section3 .info-card img {
-        max-width: 100%; /* Make the image take full width */
-        border-radius: 10px; /* Add border-radius for better appearance */
-      }
-    
-      .section3 .text-content {
-        max-width: 100%; /* Allow text to take full width */
-        padding-left: 0; /* Remove left padding */
-        padding-top: 20px; /* Add some top padding for spacing */
-        text-align: center; /* Center align text content */
-      }
-    .footer{
-        padding: 0 20px;
-    }
+h2{
+  text-align:center;
+  padding: 20px;
 }
 
+.slick-slide {
+  margin: 0px 20px;
+  display: flex;
+  flex-direction: column; /* Added to center vertically */
+  justify-content: center;
+  align-items: center;
+}
+
+.slick-slide img {
+  width: 100%;
+  max-height: 200px; /* Set the maximum height for the images */
+  object-fit: contain; /* This will maintain the aspect ratio without cropping */
+}
+
+.slick-slider
+{
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+            user-select: none;
+    -webkit-touch-callout: none;
+    -khtml-user-select: none;
+    -ms-touch-action: pan-y;
+        touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.slick-list
+{
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+.slick-list:focus
+{
+    outline: none;
+}
+.slick-list.dragging
+{
+    cursor: pointer;
+    cursor: hand;
+}
+
+.slick-slider .slick-track,
+.slick-slider .slick-list
+{
+    -webkit-transform: translate3d(0, 0, 0);
+       -moz-transform: translate3d(0, 0, 0);
+        -ms-transform: translate3d(0, 0, 0);
+         -o-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+}
+
+.slick-track
+{
+    position: relative;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+}
+.slick-track:before,
+.slick-track:after
+{
+    display: table;
+    content: '';
+}
+.slick-track:after
+{
+    clear: both;
+}
+.slick-loading .slick-track
+{
+    visibility: hidden;
+}
+
+.slick-slide
+{
+    display: none;
+    float: left;
+    height: 100%;
+    min-height: 1px;
+}
+[dir='rtl'] .slick-slide
+{
+    float: right;
+}
+.slick-slide img
+{
+    display: block;
+}
+.slick-slide.slick-loading img
+{
+    display: none;
+}
+.slick-slide.dragging img
+{
+    pointer-events: none;
+}
+.slick-initialized .slick-slide
+{
+    display: block;
+}
+.slick-loading .slick-slide
+{
+    visibility: hidden;
+}
+.slick-vertical .slick-slide
+{
+    display: block;
+    height: auto;
+    border: 1px solid transparent;
+}
+.slick-arrow.slick-hidden {
+    display: none;
+}
+
+/* ======================== */
 .footer {
   background-color: #1a252e;
   margin-top: 40px;
@@ -442,60 +610,78 @@ body {
   margin-top: 10px;
 }
 
+@media only screen and (max-width: 900px){
+    .info-card {
+        flex-direction: column; /* Stack image and text content vertically */
+        align-items: center; /* Center align items */
+      }
+    
+      .info-card img {
+        max-width: 100%; /* Make the image take full width */
+      }
+    
+      .text-content {
+        padding-left: 0; /* Remove left padding */
+        padding-top: 20px; /* Add some top padding for spacing */
+        text-align: center; /* Center align text content */
+      }
+    
+      .section2 .info-card,
+      .section3 .info-card {
+        flex-direction: column; /* Stack image and text content vertically */
+      }
+      .section2, .section3{
+        padding: 0 !important;
+      }
+      .section2 .info-card img,
+      .section3 .info-card img {
+        max-width: 100%; /* Make the image take full width */
+        border-radius: 10px; /* Add border-radius for better appearance */
+      }
+    
+      .section3 .text-content {
+        max-width: 100%; /* Allow text to take full width */
+        padding-left: 0; /* Remove left padding */
+        padding-top: 20px; /* Add some top padding for spacing */
+        text-align: center; /* Center align text content */
+      }
+    .footer{
+        padding: 0 20px;
+    }
+    .footer .socials {
+        display: none;
+      }
+    
+      .footer .footer-container {
+        grid-template-columns: 1fr 1fr;
+        padding: 0 20px;
+      }
+    
+      .footer .info h1,
+      .footer .don h1{
+        font-size: 16px;
+      }
+
+      .footer .don .don-online{
+        display: none;
+      }
+    }
+
+    .social-icons a:nth-child(1) img{
+        width: 25px;
+        height: 25px;
+    }
+    
+    .show{
+      display:flex !important;
+    }
+
     </style>
+    <link rel="stylesheet" href="{{ asset('css/index.css')}}" />
   </head>
   <body>
-    <div class="header" id="navbar">
-      <div class="social-icons">
-        <a href="#"><img src="email.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="facebook.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="instagram.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="linkedin.svg" alt="" srcset="" /></a>
-      </div>
-      <div class="menu-items">
-        <a href="/donation">Don</a>
-        <a href="">Nous rejoindre</a>
-        <a href="">FAQ</a>
-        <a href="">Contacts</a>
-      </div>
-    </div>
-
-    <div class="navbar" id="navbar">
-      <div class="logo">
-        <a href="/"><img src="LOGO.png" alt="Logo" /></a>
-      </div>
-      <div class="nav-links">
-        <a href="quiNousSomme.html">Qui nous sommes</a>
-        <a href="/Cequenousfaisons">Ce que nous faisons</a>
-        <a href="/Noussoutenir">Nous soutenir</a>
-        <a href="/post">News</a>
-      </div>
-
-      <div class="nav-buttons">
-        <div class="first-button">
-          <a href="/donation.html" class="donate">FAIRE UN DON</a>
-        </div>
-        <div class="second-button">
-          <a href="partenair" class="partner">Partenaire</a>
-        </div>
-      </div>
-
-      <div class="hamburger-menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
-    </div>
-
-    <div class="side-menu">
-      <!-- Your mobile menu items -->
-      <a href="/quiNousSomme">Qui nous sommes</a>
-      <a href="/Cequenousfaisons">Ce que nous faisons</a>
-      <a href="/Noussoutenir">Nous soutenir</a>
-      <a href="/post">News</a>
-      <a href="/donation">faire un don</a>
-      <a href="/partenair">partenaire</a>
-    </div>
+    @include('partials.navbar')
+    
     <div class="section1">
       <div class="page-content">
         <h1>Partenariat</h1>
@@ -508,7 +694,7 @@ body {
           style="border-radius: 10px"
         />
         <div class="text-content">
-          <h2 style="color: #008800">IMPACT SOCIAL</h2>
+          <h2 style="color: #204F01">IMPACT SOCIAL</h2>
           <div class="mission-statement">
             <p>
               En collaborant avec notre centre Al Amal, vous avez l'opportunité
@@ -532,7 +718,7 @@ body {
       <div class="info-card">
         <img src="partenaire3.jpg" alt="Image description" />
         <div class="text-content">
-          <h2 style="color: #008800">RESPONSABILITÉ SOCIALE:</h2>
+          <h2 style="color: #204F01">RESPONSABILITÉ SOCIALE:</h2>
           <div class="engagement-statement">
             <p>
               Entant qu'entreprise ou organisation, votre engagement avec notre
@@ -560,7 +746,7 @@ body {
           style="border-radius: 10px"
         />
         <div class="text-content">
-          <h2 style="color: #008800">EXPERTISE</h2>
+          <h2 style="color: #204F01">EXPERTISE</h2>
           <div class="experience-statement">
             <p>
               Notre expérience et notre réseau solide dans le domaine social au
@@ -577,6 +763,46 @@ body {
       </div>
     </div>
 
+
+    <div class="container">
+      <h2>Nos partenaires</h2>
+      <section class="customer-logos slider">
+        <div class="slide"><img src="/partenaire/logo1.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo2.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo3.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo4.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo5.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo6.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo7.jpeg" alt="lo"> </div>
+        <div class="slide"><img src="/partenaire/logo8.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo9.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo10.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo11.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo12.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo13.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo14.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo15.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo16.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo17.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo18.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo19.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo20.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo21.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo22.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo23.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo24.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo25.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo26.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo27.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo28.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo29.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo30.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo31.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo32.png" alt=""> </div>
+        <div class="slide"><img src="/partenaire/logo33.png" alt=""> </div>
+      </section>
+    </div>
+          
     <div class="footer">
       <div class="footer-container">
         <div class="info">
@@ -591,9 +817,7 @@ body {
               >
             </li>
 
-            <li>
-              <a href="#">Telephone: 06 38 01 49 69</a>
-            </li>
+           
 
             <li>
               <a href="#">Telephone: 06 14 12 84 81</a>
@@ -618,14 +842,14 @@ body {
               <a href="https://web.facebook.com/Hani.elharraq" target="_blank"
                 >facebook</a
               >
-            </li>
-
             <li>
-              <a href="#">Linkedin</a>
-            </li>
-
+              <a href="https://www.linkedin.com/in/association-initiative-al-amal-pour-l-int%C3%A9gration-sociale-6569662b5/"
+                >Linkedin</a
+              >
             <li>
-              <a href="#">Instagram</a>
+              <a href="https://www.instagram.com/initiative_alamal_association_/"
+                >Instagram</a
+              >
             </li>
           </ul>
         </div>
@@ -780,5 +1004,88 @@ body {
  
  new Glide('.glide').mount()
  </script>
+
+
+   <script>
+          $(document).ready(function(){
+          $('.customer-logos').slick({
+              slidesToShow: 6,
+              slidesToScroll: 1,
+              autoplay: true,
+              autoplaySpeed: 1500,
+              arrows: false,
+              dots: false,
+              pauseOnHover: false,
+              responsive: [{
+                  breakpoint: 768,
+                  settings: {
+                      slidesToShow: 4
+                  }
+              }, {
+                  breakpoint: 520,
+                  settings: {
+                      slidesToShow: 3
+                  }
+              }]
+          });
+      });
+   </script>
+   <script>
+  function updateTime() {
+    const dateElement = document.getElementById('date');
+    const timeElement = document.getElementById('time');
+    const now = new Date();
+
+    // Format the date as 'Day, Month Date, Year'
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = now.toLocaleDateString(undefined, options);
+
+    // Format the time as 'HH:MM:SS AM/PM'
+    timeElement.textContent = now.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  }
+
+  setInterval(updateTime, 1000); // Update every second
+  updateTime(); // Initial call to display the date and time immediately
+</script>
+<script>
+  window.addEventListener("scroll", function() {
+    const header = document.querySelector('.header');
+    const navbar = document.querySelector('.navbar');
+    const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (scrollPosition > 100) {
+        navbar.classList.add("sticky");
+        if (header) {
+          header.style.transform = "translateY(-100%)";
+        }
+    } else {
+        navbar.classList.remove("sticky");
+        if (header) {
+          header.style.transform = "translateY(0)";
+        }
+    }
+});
+
+const header = document.querySelector('.header');
+if (header) {
+  header.style.transition = "transform 0.3s ease";
+}
+
+if (document.querySelector('.hamburger-menu')) {
+  document.querySelector('.hamburger-menu').addEventListener('click', function() {
+    this.classList.toggle('active');
+  });
+}
+</script>
+
+       <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.6.0/slick.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
   </body>
 </html>

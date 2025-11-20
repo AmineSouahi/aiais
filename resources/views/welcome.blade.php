@@ -11,7 +11,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
     />
-    <link rel="stylesheet" href="{{ asset('css/index.css')}}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <style>* {
       padding: 0;
       margin: 0;
@@ -25,7 +27,7 @@
     .header {
       display: flex;
       justify-content: space-between;
-      background-color: #204f01;
+      background-color: #a2140f;
       top: 0;
       left: 0;
       width: 100%;
@@ -43,6 +45,7 @@
       width: 100%;
     }
     
+    
     .social-icons,
     .menu-items {
       display: flex;
@@ -54,6 +57,11 @@
       width: 20px;
       height: 20px;
     }
+
+    .social-icons a:nth-child(1) img{
+        width: 25px;
+        height: 25px;
+    }
     
     .menu-items a,
     .social-icons a {
@@ -64,17 +72,68 @@
     }
     
     .navbar {
-      display: flex;
+      display: flex !important;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px 0 0;
-      z-index: 100;
-      background-color: white;
+      padding: 10px 40px 10px 30px;
+      z-index: 1000;
+      width: 100% !important;
+      margin: 0 !important;
+      left: 0;
+      right: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-radius: 0 !important;
+      transition: all 0.35s ease;
+      position: sticky;
+      top: 20px;
+      box-sizing: border-box;
+    }
+    
+    .navbar.sticky {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      transform: translateX(0) !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      padding: 8px 40px;
+      background: white !important;
+      border: none !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .navbar.sticky .nav-links a {
+      color: #1f2430 !important;
+    }
+
+    .navbar.sticky .nav-links a:hover {
+      background: rgba(0, 0, 0, 0.05) !important;
+      color: #1f2430 !important;
+    }
+
+    .navbar.sticky .second-button {
+      border-color: #1f2430 !important;
+    }
+
+    .navbar.sticky .second-button a {
+      color: #1f2430 !important;
+    }
+
+    .navbar.sticky .second-button:hover {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-color: #1f2430 !important;
     }
     
     .navbar .logo {
-      width: 300px;
-      height: 100px;
+      width: 250px;
+      height: 80px;
       overflow: hidden;
     }
     
@@ -84,12 +143,29 @@
       object-fit: cover;
     }
     
+    .navbar:not(.sticky) .logo img {
+      filter: brightness(0) invert(1);
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
     .nav-links a {
       text-decoration: none;
-      padding: 0 5px;
-      color: black;
+      padding: 8px 16px;
+      color: white;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+    }
+    
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
     }
     
     .nav-buttons {
@@ -103,38 +179,53 @@
     }
     
     .first-button {
-      background-color: #c81813;
-      padding: 8px 20px;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      padding: 10px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
     }
     
     .first-button:hover {
-      background-color: #a2140f;
-      transform: scale(103%);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
       cursor: pointer;
     }
     .first-button a {
       color: #fff;
+      font-weight: 600;
     }
     
     .second-button {
-      border: 1px solid #204f01;
-      padding: 8px 20px;
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
     }
     
     .second-button:hover {
-      transform: scale(103%);
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
       cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.5);
     }
     
     .second-button a {
-      color: #204f01;
+      color: white;
+      font-weight: 500;
     }
     
     .hamburger-menu {
       display: none;
     }
+
+    .header .date-time {
+  color: #fff;
+  font-size: 14px;
+}
+
 
     .side-menu {
   position: fixed;
@@ -161,6 +252,123 @@
 .side-menu.show {
   left: 0;
 }
+
+    /* Modern Hero Section - Inspired Design */
+    .modern-hero-section {
+      position: absolute !important;
+      top: 50px !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: calc(100vh - 50px) !important;
+      min-height: calc(100vh - 50px) !important;
+      z-index: 1;
+    }
+
+    .hero-background {
+      position: relative;
+      width: 100% !important;
+      height: calc(100vh - 50px) !important;
+      min-height: calc(100vh - 50px) !important;
+      max-height: calc(100vh - 50px) !important;
+      background-image: url('/team_2025.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: scroll;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-background::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(32, 79, 1, 0.85) 0%,
+        rgba(200, 24, 19, 0.75) 50%,
+        rgba(32, 79, 1, 0.65) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 300;
+      max-width: 900px;
+      padding: 150px 40px 80px 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-description {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-background {
+        min-height: 70vh;
+        background-attachment: fixed;
+      }
+      
+      .hero-spacer {
+        height: 70vh;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+
+      .hero-content {
+        padding: 60px 20px;
+      }
+    }
+
     /* Hero Section */
     .hero-section {
       position: relative;
@@ -177,9 +385,9 @@
     }
     
     .owl-carousel .item img {
-      height: 600px;
       width: 100%;
       object-fit: cover;
+      max-height: 600px;
     }
     
     .carousel-caption {
@@ -189,6 +397,7 @@
       width: 100%; /* Make the caption span the full width */
       color: #fff;
       background-color: #a2140f;
+      opacity: 75%;
       padding: 20px; /* Add padding for spacing */
       display: flex;
       align-items: center;
@@ -273,18 +482,25 @@
       opacity: 0.6;
     }
     
+    .hero-spacer {
+      height: calc(100vh - 50px);
+    }
+    
     /* News Section */
     .News {
       height: auto;
       display: flex;
       flex-direction: column;
-      padding: 0 10px;
+      padding: 20px 0 0 10px;
+      position: relative;
+      z-index: 3;
+      background-color: #f6f7fb;
     }
     
     .News h1 {
       font-size: 24px;
       font-weight: bold;
-      margin: 10px 0 0 10px;
+      margin: 0;
       padding: 0 10px;
       border-left: 5px solid #204f01;
     }
@@ -293,7 +509,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      padding-top: 10px;
+      padding-top: 30px;
     }
     
     .news-cards .card {
@@ -308,7 +524,7 @@
       width: 100%;
       height: 300px;
       border-radius: 10px;
-      object-fit: cover;
+      object-fit: fill;
     }
     
     .card .content {
@@ -430,7 +646,7 @@
     }
     
     .footer {
-  background-color: #1a252e;
+      background-color: #1a252e;
       margin-top: 40px;
       display: flex;
       flex-direction: column;
@@ -495,7 +711,7 @@
     /* Responsive Styles */
     @media only screen and (max-width: 900px) {
       .hero-section {
-        height: 6500px;
+        height: 350px;
       }
     
       .carousel-caption h3 {
@@ -503,7 +719,7 @@
       }
     
       .carousel-caption p {
-        font-size: 14px;
+        font-size: 11px;
       }
     
       .owl-prev,
@@ -516,7 +732,7 @@
     /* Responsive Styles */
     @media only screen and (max-width: 900px) {
       .hero-section {
-        height: 650px;
+        height: 350px;
       }
     
       .carousel-caption h3 {
@@ -524,7 +740,7 @@
       }
     
       .carousel-caption p {
-        font-size: 14px;
+        font-size: 11px;
       }
     
       .owl-prev,
@@ -582,10 +798,12 @@
         align-items: start;
       }
       .more-button{
-        padding: 5px 15px;
+        padding: 5px 10px;
         margin-top: 10px;
       }
-    
+      .more-button a{
+        font-size: 12px;
+      }
       .owl-nav{
         display: none;
       }
@@ -600,7 +818,7 @@
     
       .News .news-cards {
         grid-template-columns: 1fr;
-        margin-top: 200px;
+        margin-top: 20px;
       }
       .card:nth-child(-n+3) {
         display: block;
@@ -623,140 +841,82 @@
       .footer .don .don-online{
         display: none;
       }
-    }
-</style>    
-    
-    <title>Association</title>
+      
+      .rib-container {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.rib-number {
+  font-weight: bold;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  user-select: all; /* Pour faciliter la copie */
+}
+
+@media (max-width: 768px) {
+  .rib-number {
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+  }
+}
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/index.css')}}" />
   </head>
   <body>
-    <div class="header" id="navbar">
-      <div class="social-icons">
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.aiais@gmail.com" target="_blank">
-          <img src="email.svg" alt="" srcset="" /></a>
-        <a href="https://web.facebook.com/Hani.elharraq" target="_blank"><img src="facebook.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="instagram.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="linkedin.svg" alt="" srcset="" /></a>
-      </div>
-      <div class="menu-items">
-        <a href="/donation">Don</a>
-        <a href="">Nous rejoindre</a>
-        <a href="">FAQ</a>
-        <a href="">Contacts</a>
-      </div>
-    </div>
-
-    <div class="navbar" id="navbar">
-      <div class="logo">
-        <a href="/"><img src="LOGO.png" alt="Logo" /></a>
-      </div>
-      <div class="nav-links">
-        <a href="/quiNousSomme">Qui nous sommes</a>
-        <a href="/Cequenousfaisons">Ce que nous faisons</a>
-        <a href="/Noussoutenir">Nous soutenir</a>
-        <a href="/post">News</a>
-      </div>
-
-      <div class="nav-buttons">
-        <div class="first-button">
-          <a href="/donation" class="donate">FAIRE UN DON</a>
-        </div>
-        <div class="second-button">
-          <a href="partenair" class="partner">Partenaire</a>
-        </div>
-      </div>
-
-      <div class="hamburger-menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
-    </div>
-    <div class="side-menu">
-      <!-- Your mobile menu items -->
-      <a href="/quiNousSomme">Qui nous sommes</a>
-      <a href="/Cequenousfaisons">Ce que nous faisons</a>
-      <a href="/Noussoutenir">Nous soutenir</a>
-      <a href="/post">News</a>
-      <a href="/donation">faire un don</a>
-      <a href="/partenair">partenaire</a>
-    </div>
+    @include('partials.navbar')
     
 
-    <!-- Hero Section with Carousel -->
-    <div class="hero-section">
-      <div class="owl-carousel owl-theme">
-        <div class="item">
-          <img src="meeting.jpg" alt="Slide 1" />
-          <div class="carousel-caption">
-            <p>
-              Une réunion de travail avec Mme Awatef Hiar, Ministre de la
-              Solidarité, de l'Inclusion sociale et de la Famille.
-            </p>
-            <div class="more-button">
-              <a href="#" class="more">Show More</a>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <img src="8mars.JPG" alt="Slide 2" />
-          <div class="carousel-caption">
-            <p>
-              célébration de la journée internationale de  la femme le 8 mars
-            </p>
-            <div class="more-button">
-              <a href="#" class="more">Show More</a>
-            </div>
-          </div>
-        </div>
-        <div class="item">
-          <img src="ofppt.jpg" alt="Slide 3" />
-          <div class="carousel-caption">
-            <p>
-              Forsa w Taahil, et l'ofppt. 
-              Une collaboration prometteuse qui ouvre de nouvelles opportunités d'apprentissage et de développement professionnel.
-            </p>
-            <div class="more-button">
-              <a href="#" class="more">Show More</a>
-            </div>
-          </div>
+    <!-- Hero Section with Modern Design -->
+    <div class="modern-hero-section">
+      <div class="hero-background">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">Ensemble pour un avenir meilleur</h1>
+          <p class="hero-description">
+            L'Association Initiative Al Amal, catalyseur d'opportunités pour une inclusion professionnelle et sociale des jeunes des quartiers marginaux. Ensemble, façonnons le succès de demain, inspirons la vision d'une société plus équitable au cœur du Maroc.
+          </p>
         </div>
       </div>
     </div>
+
+    <!-- Spacer to push News section below hero -->
+    <div class="hero-spacer"></div>
 
     <div class="News">
       <h1>News</h1>
       <div class="news-cards">
-        @foreach($posts->take(-6) as $post)
+        @foreach($posts->take(6) as $post)
           <div class="card">
-            <img src="{{ asset('/storage/' . $post->image) }}" alt="{{ $post->title }}">
+          @if(!empty($post->image))
+          <a href='/post/{{ $post->id }}'><img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}"></a>
+          @endif
             <div class="content">
               <h2>{{ $post->title }}</h2>
               <p>{{ Str::limit($post->description, 150) }}</p>
-              <a href='/post/{{ $post->id }}'>En savoir plus</a>
+              <a href='/post/{{ $post->id }}'>{{ __('welcome.En savoir plus')}}</a>
             </div>
-            
           </div>
         @endforeach
       </div>
       <div class="load">
-        <a href="/post">Load More</a>
+        <a href="/post">{{ __('welcome.Load More')}}</a>
       </div>
     </div>
 
     <div class="shrt-about">
-      <h1>QUI NOUS SOMMES</h1>
+      <h1>{{ __('welcome.QUI NOUS SOMMES')}}</h1>
 
       <div class="about-container">
-        <img src="association.png" alt="" />
+        <img src="/team_2025.jpg" style="width:100%; border-radius:20px; height:auto;" alt="" />
         <div class="about-content">
-          <h2>Association Initiative Al Amal Pour L'integration Sociale</h2>
+          <h2>{{ __('welcome.Association Initiative Al Amal Pour L\'integration Sociale')}}</h2>
           <p>
-            Fondée en 2018, s'engage à accompagner les jeunes en situation
-            précaire, en particulier les anciens pensionnaires d'établissements
-            de protection sociale (EPS), pour favoriser leur intégration
-            socio-économique.
+           {{ __('welcome.Fondée en 2018, s\'engage à accompagner les jeunes en situation précaire, en particulier les anciens pensionnaires d\'établissements de protection sociale (EPS), pour favoriser leur intégration socio-économique.')}}
           </p>
-          <a href="/quiNousSomme">Learn More</a>
+          <a href="/quiNousSomme">{{ __('welcome.Learn More')}}</a>
         </div>
       </div>
     </div>
@@ -764,18 +924,15 @@
     <div class="footer">
       <div class="footer-container">
         <div class="info">
-          <h1>Contact</h1>
+          <h1>{{ __('welcome.Contact')}}</h1>
           <ul>
             <li>
               <a href="https://www.google.com/maps/place/Association+initiative+al+amal+pour+l%E2%80%99int%C3%A9gration+sociale/@33.5803527,-7.6402854,17z/data=!3m1!4b1!4m6!3m5!1s0xda7d3004054250b:0x2953bda3c7954307!8m2!3d33.5803483!4d-7.6377105!16s%2Fg%2F11vqsc8g4d?entry=ttu" target="_blank"
-                >Adresse:45 Bd Bir Anzarane <br> 1er étage N°1 Maarif Casablanca</a
+                >45 Bd Bir Anzarane 1er <br> étage N°1 Maarif Casablanca</a
               >
             <li>
-              <a href="#"
-                >Telephone: 06 38 01 49 69</a
-              ><li>
                 <a href="#"
-                  >Telephone: 06 14 12 84 81</a
+                  >{{ __('welcome.Telephone')}}: 06 14 12 84 81</a
                 >
             <li>
               <a href="#"
@@ -791,39 +948,66 @@
       </ul>
         </div>
         <div class="socials">
-          <h1>Réseaux Sociaux</h1>
+          <h1>{{ __('welcome.Réseaux Sociaux')}}</h1>
           <ul>
             <li>
               <a href="https://web.facebook.com/Hani.elharraq" target="_blank"
-                >facebook</a
+                >{{ __('welcome.facebook')}}</a
               >
             <li>
-              <a href="#"
-                >Linkedin</a
+              <a href="https://www.linkedin.com/in/association-initiative-al-amal-pour-l-int%C3%A9gration-sociale-6569662b5/"
+                >{{ __('welcome.Linkedin')}}</a
               >
             <li>
-              <a href="#"
-                >Instagram</a
+              <a href="https://www.instagram.com/initiative_alamal_association_/"
+                >{{ __('welcome.Instagram')}}</a
               >
             </li>
           </ul>
         </div>
         <div class="don">
-          <h1>Donation</h1>
-          <h3>voulez-vous faire une Donation?</h3>
-          <p>Voila notre RIB: 011 780 0000772000006736 41</p>
-          <div class="don-online">
-            <h3>ou tu peux faire un don en ligne?</h3>
-            <a class="first-button" href="/donation">Faire un don</a>
-          </div>
-        </div>
+  <h1>{{ __('welcome.Donation')}}</h1>
+  <h3>{{ __('welcome.voulez-vous faire une Donation?')}}</h3>
+  <p class="rib-container">{{ __('welcome.Voila notre RIB')}}: <span class="rib-number">011 780 0000772000006736 41</span></p>
+  <div class="don-online">
+    <h3>{{ __('welcome.ou tu peux faire un don en ligne?')}}</h3>
+    <a class="first-button" href="/donation">{{ __('welcome.Faire un don')}}</a>
+  </div>
+</div>
       </div>
     </div>
     <!-- <div class="test"></div> -->
+//     <script>
+// (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="2UFril9R7m809Q6qztm2H";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+// </script>
+
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script src="welcome.js"></script>
+    <script>
+  function updateTime() {
+    const dateElement = document.getElementById('date');
+    const timeElement = document.getElementById('time');
+    const now = new Date();
+
+    // Format the date as 'Day, Month Date, Year'
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = now.toLocaleDateString(undefined, options);
+
+    // Format the time as 'HH:MM:SS AM/PM'
+    timeElement.textContent = now.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  }
+
+  setInterval(updateTime, 1000); // Update every second
+  updateTime(); // Initial call to display the date and time immediately
+</script>
+
     <script>
       $(document).ready(function () {
         $(".owl-carousel").owlCarousel({
@@ -884,14 +1068,19 @@
   window.addEventListener("scroll", function() {
     const header = document.querySelector('.header');
     const navbar = document.querySelector('.navbar');
-    const sticky = navbar.offsetTop;
+    const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
 
-    if (window.pageYOffset > sticky) {
+    // Ajouter la classe sticky quand on scroll après 50px (pour tenir compte du header)
+    if (scrollPosition > 50) {
         navbar.classList.add("sticky");
-        header.style.transform = "translateY(-100%)";
+        if (header) {
+          header.style.transform = "translateY(-100%)";
+        }
     } else {
         navbar.classList.remove("sticky");
-        header.style.transform = "translateY(0)";
+        if (header) {
+          header.style.transform = "translateY(0)";
+        }
     }
 });
 

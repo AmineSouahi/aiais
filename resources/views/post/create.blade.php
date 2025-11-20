@@ -71,36 +71,60 @@
 <body>
     
 <div class="container">
-    <h2>Create a New Post</h2>
+    <h2>Creeer Un Nouveau Post</h2>
 
 
-    @if(session('success'))
-        <div class="alert alert-success" role="alert">
-            {{ session('success') }}
+    @if($errors->any())
+        <div class="alert alert-danger" role="alert" style="margin-bottom:20px;">
+            <strong>Veuillez corriger les erreurs suivantes :</strong>
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
     <form action="{{ route('post.store') }}" method="post" enctype="multipart/form-data">
         @csrf
         <div class="form-group">
-            <label for="title">Title:</label>
-            <input type="text" name="title" class="form-control" required>
+            <label for="title">Titre:</label>
+            <input type="text" name="title" class="form-control" value="{{ old('title') }}" required>
         </div>
 
         <div class="form-group">
             <label for="description">Description:</label>
-            <textarea name="description" class="form-control" rows="5" required></textarea>
+            <textarea name="description" class="form-control" rows="5" required>{{ old('description') }}</textarea>
         </div>
 
         <div class="form-group">
-            <label for="image">Image:</label>
-            <input type="file" name="image" class="form-control-file">
+            <label for="main_image">Image principale :</label>
+            <input type="file" name="main_image" class="form-control-file" accept=".jpg,.jpeg,.png,.gif,.webp">
+            <small>Affichée sur la page d'accueil et dans la liste des actualités.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="images">Autres images (jusqu'à 5 fichiers) :</label>
+            <input type="file" name="images[]" class="form-control-file" accept=".jpg,.jpeg,.png,.gif,.webp" multiple>
+            <small>Ces images s'afficheront dans la galerie de l'actualité.</small>
         </div>
        
+       <div class="form-group">
+    <label for="video">Video</label>
+    <input type="file" class="form-control-file" id="video" name="video">
+    </div>
 
         <div class="form-group">
-            <label for="post_date">Post Date:</label>
-            <input type="date" name="post_date" class="form-control" required>
+            <label for="post_date"> Date Du Post:</label>
+            <input type="date" name="post_date" class="form-control" value="{{ old('post_date') }}" required>
+        </div>
+
+        <div class="form-group" style="margin-top:15px;">
+            <input type="hidden" name="is_published" value="0">
+            <label>
+                <input type="checkbox" name="is_published" value="1" {{ old('is_published', 1) ? 'checked' : '' }}>
+                Publier immédiatement
+            </label>
         </div>
 
         <button type="submit" class="btn btn-primary">Créer un Post</button>

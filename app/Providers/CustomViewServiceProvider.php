@@ -4,7 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
-use App\Models\post;
+use Illuminate\Support\Facades\Schema;
+use App\Models\Post;
 
 class CustomViewServiceProvider extends ServiceProvider
 {
@@ -25,7 +26,11 @@ class CustomViewServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $posts = Post::orderBy('post_date', 'desc')->get();
+        if (Schema::hasTable('posts')) {
+            $posts = Post::published()
+                ->orderBy('post_date', 'desc')
+                ->get();
         View::share('posts', $posts);
+        }
     }
 }

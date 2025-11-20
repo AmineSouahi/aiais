@@ -11,7 +11,6 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
     />
-    <link rel="stylesheet" href="{{ asset('css/index.css')}}" />
     <style>* {
       padding: 0;
       margin: 0;
@@ -25,7 +24,7 @@
     .header {
       display: flex;
       justify-content: space-between;
-      background-color: #204f01;
+      background-color: #a2140f;
       top: 0;
       left: 0;
       width: 100%;
@@ -34,6 +33,9 @@
       height: 50px;
       padding: 0 20px;
       z-index: 1000;
+    }
+    .date-time{
+        color:#fff;
     }
     
     .sticky {
@@ -64,17 +66,68 @@
     }
     
     .navbar {
-      display: flex;
+      display: flex !important;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px 0 0;
-      z-index: 100;
-      background-color: white;
+      padding: 10px 40px 10px 30px;
+      z-index: 1000;
+      width: 100% !important;
+      margin: 0 !important;
+      left: 0;
+      right: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-radius: 0 !important;
+      transition: all 0.35s ease;
+      position: sticky;
+      top: 20px;
+      box-sizing: border-box;
+    }
+    
+    .navbar.sticky {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      transform: translateX(0) !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      padding: 8px 40px;
+      background: white !important;
+      border: none !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .navbar.sticky .nav-links a {
+      color: #1f2430 !important;
+    }
+
+    .navbar.sticky .nav-links a:hover {
+      background: rgba(0, 0, 0, 0.05) !important;
+      color: #1f2430 !important;
+    }
+
+    .navbar.sticky .second-button {
+      border-color: #1f2430 !important;
+    }
+
+    .navbar.sticky .second-button a {
+      color: #1f2430 !important;
+    }
+
+    .navbar.sticky .second-button:hover {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-color: #1f2430 !important;
     }
     
     .navbar .logo {
-      width: 300px;
-      height: 100px;
+      width: 250px;
+      height: 80px;
       overflow: hidden;
     }
     
@@ -84,12 +137,25 @@
       object-fit: cover;
     }
     
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
     .nav-links a {
       text-decoration: none;
-      padding: 0 5px;
-      color: black;
+      padding: 8px 16px;
+      color: white;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+    }
+    
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
     }
     
     .nav-buttons {
@@ -103,33 +169,42 @@
     }
     
     .first-button {
-      background-color: #c81813;
-      padding: 8px 20px;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      padding: 10px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
     }
     
     .first-button:hover {
-      background-color: #a2140f;
-      transform: scale(103%);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
       cursor: pointer;
     }
     .first-button a {
       color: #fff;
+      font-weight: 600;
     }
     
     .second-button {
-      border: 1px solid #204f01;
-      padding: 8px 20px;
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 24px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
     }
     
     .second-button:hover {
-      transform: scale(103%);
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
       cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.5);
     }
     
     .second-button a {
-      color: #204f01;
+      color: white;
+      font-weight: 500;
     }
     
     .hamburger-menu {
@@ -161,6 +236,91 @@
 .side-menu.show {
   left: 0;
 }
+
+    /* Modern Hero Section for News Page */
+    .news-hero-section {
+      position: absolute !important;
+      top: 50px !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: calc(100vh - 50px) !important;
+      min-height: calc(100vh - 50px) !important;
+      z-index: 1;
+    }
+
+    .news-hero-background {
+      position: relative;
+      width: 100% !important;
+      height: calc(100vh - 50px) !important;
+      min-height: calc(100vh - 50px) !important;
+      max-height: calc(100vh - 50px) !important;
+      background-image: url('/team_2025.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: scroll;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .news-hero-background::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(32, 79, 1, 0.85) 0%,
+        rgba(200, 24, 19, 0.75) 50%,
+        rgba(32, 79, 1, 0.65) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .news-hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: transparent;
+      z-index: 1;
+    }
+
+    .news-hero-content {
+      position: relative;
+      z-index: 300;
+      max-width: 900px;
+      padding: 150px 40px 80px 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .news-hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .news-hero-description {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .news-hero-spacer {
+      height: calc(100vh - 50px);
+    }
+
     /* Hero Section */
     .hero-section {
       position: relative;
@@ -279,6 +439,10 @@
       display: flex;
       flex-direction: column;
       padding: 0 10px;
+      position: relative;
+      z-index: 2;
+      background-color: #f6f7fb;
+      margin-top: calc(100vh - 50px);
     }
     
     .News h1 {
@@ -308,7 +472,7 @@
       width: 100%;
       height: 300px;
       border-radius: 10px;
-      object-fit: cover;
+      object-fit: fill;
     }
     
     .card .content {
@@ -511,7 +675,10 @@
         display: none;
       }
     }
-    
+    .social-icons a:nth-child(1) img{
+        width: 25px;
+        height: 25px;
+    }
     
     /* Responsive Styles */
     @media only screen and (max-width: 900px){
@@ -598,6 +765,33 @@
         display: none;
       }
     
+      .news-hero-background {
+        min-height: 70vh;
+        background-attachment: fixed;
+      }
+      
+      .news-hero-spacer {
+        height: 70vh;
+      }
+
+      .news-hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .news-hero-description {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+
+      .news-hero-content {
+        padding: 60px 20px;
+      }
+
+      .News {
+        margin-top: 70vh;
+      }
+
       .News .news-cards {
         grid-template-columns: 1fr;
         margin-top: 50px;
@@ -625,70 +819,43 @@
       }
     }
 </style>    
-    
-    <title>Association</title>
+    <link rel="stylesheet" href="{{ asset('css/index.css')}}" />
+    <title>AIAIS</title>
   </head>
   <body>
-    <div class="header" id="navbar">
-      <div class="social-icons">
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact.aiais@gmail.com" target="_blank">
-          <img src="/email.svg" alt="" srcset="" /></a>
-        <a href="https://web.facebook.com/Hani.elharraq" target="_blank"><img src="/facebook.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="/instagram.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="/linkedin.svg" alt="" srcset="" /></a>
-      </div>
-      <div class="menu-items">
-        <a href="/donation">Don</a>
-        <a href="">Nous rejoindre</a>
-        <a href="">FAQ</a>
-        <a href="">Contacts</a>
-      </div>
-    </div>
-
-    <div class="navbar" id="navbar">
-      <div class="logo">
-        <a href="/"><img src="/LOGO.png" alt="Logo" /></a>
-      </div>
-      <div class="nav-links">
-        <a href="/quiNousSomme">Qui nous sommes</a>
-        <a href="/Cequenousfaisons">Ce que nous faisons</a>
-        <a href="/Noussoutenir">Nous soutenir</a>
-        <a href="/post">News</a>
-      </div>
-
-      <div class="nav-buttons">
-        <div class="first-button">
-          <a href="/donation" class="donate">FAIRE UN DON</a>
-        </div>
-        <div class="second-button">
-          <a href="partenair" class="partner">Partenaire</a>
-        </div>
-      </div>
-
-      <div class="hamburger-menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
-    </div>
-    <div class="side-menu">
-      <!-- Your mobile menu items -->
-      <a href="/quiNousSomme">Qui nous sommes</a>
-      <a href="/Cequenousfaisons">Ce que nous faisons</a>
-      <a href="/Noussoutenir">Nous soutenir</a>
-      <a href="/post">News</a>
-      <a href="/donation">faire un don</a>
-      <a href="/partenair">partenaire</a>
-    </div>
+    @include('partials.navbar')
   
+    <!-- Hero Section with Background Image -->
+    <div class="news-hero-section">
+      <div class="news-hero-background">
+        <div class="news-hero-overlay"></div>
+        <div class="news-hero-content">
+          <h1 class="news-hero-title">News</h1>
+          <p class="news-hero-description">
+            Découvrez les dernières actualités et événements de l'Association Initiative Al Amal. Restez informé de nos activités, nos réalisations et nos projets pour un avenir meilleur.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spacer to push News section below hero -->
+    <div class="news-hero-spacer"></div>
+
     <div class="News">
       <h1>News</h1>
       <div class="news-cards">
         @foreach($posts as $post)
           <div class="card">
-            <img src="{{ asset('/storage/' . $post->image) }}" alt="{{ $post->title }}">
+            @if(!empty($post->image))
+            <a href='/post/{{ $post->id }}'><img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}"></a>
+            @endif
             <div class="content">
               <h2>{{ $post->title }}</h2>
+              @if(auth()->check() && !$post->is_published)
+                <span style="display:inline-block;margin-bottom:8px;padding:4px 8px;background-color:#f39c12;color:#fff;border-radius:6px;font-size:12px;">
+                  Brouillon
+                </span>
+              @endif
               <p>{{ Str::limit($post->description, 150) }}</p>
               <a href='/post/{{ $post->id }}'>En savoir plus</a>
             </div>
@@ -711,9 +878,6 @@
                 >Adresse:45 Bd Bir Anzarane <br> 1er étage N°1 Maarif Casablanca</a
               >
             <li>
-              <a href="#"
-                >Telephone: 06 38 01 49 69</a
-              ><li>
                 <a href="#"
                   >Telephone: 06 14 12 84 81</a
                 >
@@ -738,11 +902,11 @@
                 >facebook</a
               >
             <li>
-              <a href="#"
+              <a href="https://www.linkedin.com/in/association-initiative-al-amal-pour-l-int%C3%A9gration-sociale-6569662b5/"
                 >Linkedin</a
               >
             <li>
-              <a href="#"
+              <a href="https://www.instagram.com/initiative_alamal_association_/"
                 >Instagram</a
               >
             </li>
@@ -821,31 +985,63 @@
   });
 </script>
 <script>
-  window.addEventListener("scroll", function() {
-    const header = document.querySelector('.header');
-    const navbar = document.querySelector('.navbar');
-    const sticky = navbar.offsetTop;
-
-    if (window.pageYOffset > sticky) {
-        navbar.classList.add("sticky");
-        header.style.transform = "translateY(-100%)";
-    } else {
-        navbar.classList.remove("sticky");
-        header.style.transform = "translateY(0)";
-    }
-});
-
-const header = document.querySelector('.header');
-header.style.transition = "transform 0.3s ease";
-
-
-document.querySelector('.hamburger-menu').addEventListener('click', function() {
-    this.classList.toggle('active');
-  });
 
 
 
 new Glide('.glide').mount()
+</script>
+<script>
+  function updateTime() {
+    const dateElement = document.getElementById('date');
+    const timeElement = document.getElementById('time');
+    const now = new Date();
+
+    // Format the date as 'Day, Month Date, Year'
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = now.toLocaleDateString(undefined, options);
+
+    // Format the time as 'HH:MM:SS AM/PM'
+    timeElement.textContent = now.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  }
+
+  setInterval(updateTime, 1000); // Update every second
+  updateTime(); // Initial call to display the date and time immediately
+</script>
+<script>
+  window.addEventListener("scroll", function() {
+    const header = document.querySelector('.header');
+    const navbar = document.querySelector('.navbar');
+    const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+
+    // Ajouter la classe sticky quand on scroll après 50px (pour tenir compte du header)
+    if (scrollPosition > 50) {
+        navbar.classList.add("sticky");
+        if (header) {
+          header.style.transform = "translateY(-100%)";
+        }
+    } else {
+        navbar.classList.remove("sticky");
+        if (header) {
+          header.style.transform = "translateY(0)";
+        }
+    }
+  });
+
+  const header = document.querySelector('.header');
+  if (header) {
+    header.style.transition = "transform 0.3s ease";
+  }
+
+  if (document.querySelector('.hamburger-menu')) {
+    document.querySelector('.hamburger-menu').addEventListener('click', function() {
+      this.classList.toggle('active');
+    });
+  }
 </script>
   </body>
 </html>

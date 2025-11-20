@@ -3,13 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/post.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    />
     <style>
       .post-header img {
-  width: 100%;
-  height: 30rem;
-  object-fit: cover;
+          width: 100%;
+          height: auto; /* Change from fixed height to auto */
+          object-fit: contain; /* Change from cover to contain */
+          max-height:450px; /* Add a max-height to limit very tall images */
+          background-color: #f5f5f5;
 }
 .post-header {
   display: flex;
@@ -139,7 +148,7 @@ body {
 .header {
   display: flex;
   justify-content: space-between;
-  background-color: #204f01;
+  background-color: #a2140f;
   top: 0;
   left: 0;
   width: 100%;
@@ -148,6 +157,10 @@ body {
   height: 50px;
   padding: 0 20px;
   z-index: 1000;
+}
+
+.date-time{
+    color:#fff;
 }
 
 .sticky {
@@ -178,17 +191,68 @@ body {
 }
 
 .navbar {
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px 0 0;
-  z-index: 100;
-  background-color: white;
+  padding: 10px 40px 10px 30px;
+  z-index: 1000;
+  width: 100% !important;
+  margin: 0 !important;
+  left: 0;
+  right: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  transition: all 0.35s ease;
+  position: sticky;
+  top: 20px;
+  box-sizing: border-box;
+}
+
+.navbar.sticky {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: translateX(0) !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 8px 40px;
+  background: white !important;
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.navbar.sticky .nav-links a {
+  color: #1f2430 !important;
+}
+
+.navbar.sticky .nav-links a:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #1f2430 !important;
+}
+
+.navbar.sticky .second-button {
+  border-color: #1f2430 !important;
+}
+
+.navbar.sticky .second-button a {
+  color: #1f2430 !important;
+}
+
+.navbar.sticky .second-button:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  border-color: #1f2430 !important;
 }
 
 .navbar .logo {
-  width: 300px;
-  height: 100px;
+  width: 250px;
+  height: 80px;
   overflow: hidden;
 }
 
@@ -198,12 +262,25 @@ body {
   object-fit: cover;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .nav-links a {
   text-decoration: none;
-  padding: 0 5px;
-  color: black;
+  padding: 8px 16px;
+  color: white;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
 .nav-buttons {
@@ -217,33 +294,42 @@ body {
 }
 
 .first-button {
-  background-color: #c81813;
-  padding: 8px 20px;
-  border-radius: 20px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  padding: 10px 24px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .first-button:hover {
-  background-color: #a2140f;
-  transform: scale(103%);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
   cursor: pointer;
 }
 .first-button a {
   color: #fff;
+  font-weight: 600;
 }
 
 .second-button {
-  border: 1px solid #204f01;
-  padding: 8px 20px;
-  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 24px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .second-button:hover {
-  transform: scale(103%);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
   cursor: pointer;
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .second-button a {
-  color: #204f01;
+  color: white;
+  font-weight: 500;
 }
 
 .hamburger-menu {
@@ -302,6 +388,17 @@ body {
   text-decoration: none;
   color: white;
 }
+
+.admn-edit{
+    background-color: #204f01;
+    color: white
+  }
+  
+  .admn-delete{
+    background-color: #c81813;
+    color: white
+  }
+
 
 /* Carousel Navigation */
 .owl-nav {
@@ -421,7 +518,7 @@ button.disabled {
   width: 100%;
   height: 300px;
   border-radius: 10px;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .card .content {
@@ -717,6 +814,8 @@ button.disabled {
   .card:nth-child(-n+3) {
     display: block;
   }
+
+
   
   .footer .socials {
     display: none;
@@ -736,64 +835,116 @@ button.disabled {
     display: none;
   }
 }
+.social-icons a:nth-child(1) img{
+        width: 25px;
+        height: 25px;
+    }
 
-</style>
-    <title>Document</title>
+    <style>
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1920px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            background-color: #f0f0f0; /* Light gray background */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+        }
+        .video-player {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #000; 
+        }
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .play-button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-left: 30px solid white;
+            margin-left: 5px;
+        }
+        .custom-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .video-container:hover .custom-controls {
+            opacity: 1;
+        }
+        .control-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .progress-bar {
+            flex-grow: 1;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            position: relative;
+        }
+        .progress {
+            height: 100%;
+            background-color: #ff0000;
+            width: 0;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ asset('css/index.css')}}" />
+    <title>AIAIS</title>
   </head>
   <body>
-    <div class="header" id="navbar">
-      <div class="social-icons">
-        <a href="#"><img src="/email.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="/facebook.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="/instagram.svg" alt="" srcset="" /></a>
-        <a href="#"><img src="/linkedin.svg" alt="" srcset="" /></a>
-      </div>
-      <div class="menu-items">
-        <a href="/donation">Don</a>
-        <a href="">Nous rejoindre</a>
-        <a href="">FAQ</a>
-        <a href="">Contacts</a>
-      </div>
-    </div>
-
-    <div class="navbar" id="navbar">
-      <div class="logo">
-        <a href="/"><img src="/LOGO.png" alt="Logo" /></a>
-      </div>
-      <div class="nav-links">
-        <a href="quiNousSomme.html">Qui nous sommes</a>
-        <a href="/Cequenousfaisons">Ce que nous faisons</a>
-        <a href="/Noussoutenir">Nous soutenir</a>
-        <a href="/post">News</a>
-      </div>
-
-      <div class="nav-buttons">
-        <div class="first-button">
-          <a href="/donation" class="donate">FAIRE UN DON</a>
-        </div>
-        <div class="second-button">
-          <a href="partenair" class="partner">Partenaire</a>
-        </div>
-      </div>
-
-      <div class="hamburger-menu">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
-    </div>
-    <div class="side-menu">
-      <a href="/quiNousSomme">Qui nous sommes</a>
-      <a href="/Cequenousfaisons">Ce que nous faisons</a>
-      <a href="/Noussoutenir">Nous soutenir</a>
-      <a href="/post">News</a>
-      <a href="/donation">faire un don</a>
-      <a href="/partenair">partenaire</a>
-    </div>
-
+    @include('partials.navbar')
+    
     <div class="post-header">
      @if ($post->image)
-        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
+      @php
+        $images = array_values(array_filter([
+            $post->image,
+            $post->image1,
+            $post->image2,
+            $post->image3,
+            $post->image4,
+            $post->image5,
+        ]));
+      @endphp
+      @if(!empty($images))
+      <div class="post-images" style="display:flex;flex-wrap:wrap;gap:15px;">
+        @foreach($images as $imagePath)
+          <img src="{{ asset('storage/' . $imagePath) }}" alt="{{ $post->title }}" style="max-width:260px;border-radius:10px;border:1px solid #eee;padding:6px;background:#fff;">
+        @endforeach
+      </div>
+      @endif
     @endif
       <div class="post-container">
         <h1>
@@ -807,62 +958,40 @@ button.disabled {
           <p>
             {{ $post->description }}
           </p>
-        
         </div>
+        @if($post->video)
+            <h1 style="margin:60px 0 20px 0;">Video</h1>
+            <div class="video-container">
+                <video class="video-player" poster="{{ asset('storage/' . $post->thumbnail) }}">
+                    <source src="{{ asset('storage/' . $post->video) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="play-button"></div>
+                <div class="custom-controls">
+                    <button class="control-button play-pause">▶</button>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                </div>
+            </div>
+        @endif
+        @auth
+          
+        
+        <div class="admn-btns">
+          <button class="admn-edit"> <a style="background-color: #204f01; text-decoration: none;" href="{{ route('post.edit', $post->id) }}" class="btn btn-primary">EDITER LE POST</a></button>
+          
+          <form action="{{ route('post.destroy', $post->id) }}" method="post" style="display: inline;">
+            @csrf
+            @method('DELETE')
+            <button class="admn-delete"> SUPPRIMER LE POST </button>
+        </form>
+        
+        </div> 
+        @endauth
       </div>
     </div>
-    <div class="comments">
-      <div class="comment-form">
-          <h3>Leave a Comment</h3>
-          <form  action="{{ route('posts.submitComment', $post->id) }}" method="post">
-              @csrf
-              <div style="display: flex; justify-content: space-between;">
-                  <div style="flex-basis: 48%;">
-                      <div class="form-group">
-                          <label for="username">Username:</label>
-                          <input type="text" id="name" name="username" placeholder="Enter your name" required>
-                      </div>
-                  </div>
-                  <div style="flex-basis: 48%;">
-                      <div class="form-group">
-                          <label for="email">Email:</label>
-                          <input type="email" id="email" name="email" placeholder="Enter your email" required>
-                      </div>
-                  </div>
-              </div>
-              <div class="form-group">
-                  <label for="comment">Comment:</label>
-                  <textarea id="comment" name="comment" rows="5" placeholder="Write your comment here..." required></textarea>
-              </div>
-              <button type="submit" class="btn">Submit Comment</button>
-          </form>
-      </div>
-      <div class="comments-list">
-          <h3>All Comments</h3>
-          @if ($post->comments->count() > 0)
-              <ul>
-                  @foreach ($post->comments as $comment)
-                      <li>
-                          <div class="comment">
-                              <div class="comment-header">
-                                  <img src="/avatar.png" alt="Avatar">
-                                  <div class="comment-info">
-                                      <h4>{{ $comment->username }}</h4>
-                                      <p>{{ $comment->created_at->format('F j, Y') }}</p>
-                                  </div>
-                              </div>
-                              <div class="comment-body">
-                                  <p>{{ $comment->comment }}</p>
-                              </div>
-                          </div>
-                      </li>
-                  @endforeach
-              </ul>
-          @else
-              <p>No comments yet.</p>
-          @endif
-      </div>
-  </div>
+   
   <script>
     $(document).ready(function () {
       $(".owl-carousel").owlCarousel({
@@ -913,58 +1042,6 @@ button.disabled {
   
   new Glide('.glide').mount()
   </script>
-
-<script>
-      const timeline = document.querySelector(".timeline");
-      const prevButton = document.getElementById("prev");
-      const nextButton = document.getElementById("next");
- 
-      let currentIndex = 0;
-      const timelineItems = document.querySelectorAll(".timeline-item");
- 
-      prevButton.addEventListener("click", () => {
-        currentIndex =
-          (currentIndex - 1 + timelineItems.length) % timelineItems.length;
-        timeline.scrollLeft = timelineItems[currentIndex].offsetLeft;
-      });
- 
-      nextButton.addEventListener("click", () => {
-        currentIndex = (currentIndex + 1) % timelineItems.length;
-        timeline.scrollLeft = timelineItems[currentIndex].offsetLeft;
-      });
- 
-      $(document).ready(function () {
-        $(".owl-carousel").owlCarousel({
-          loop: true,
-          autoplay: true,
-          autoplayTimeout: 10000,
-          margin: 10,
-          nav: true,
-          responsive: {
-            0: { items: 1 },
-            600: { items: 1 },
-            1000: { items: 1 },
-          },
-        });
- 
-        // Toggle Side Menu
-        $(".hamburger-menu").click(function (event) {
-          event.stopPropagation(); // Prevent the click event from reaching the document
-          $(".side-menu").toggleClass("show");
-          
-        });
- 
-        // Close Side Menu when clicking outside of it
-        $(document).click(function (event) {
-          if (
-            !$(event.target).closest(".side-menu").length &&
-            !$(event.target).closest(".hamburger-menu").length
-          ) {
-            $(".side-menu").removeClass("show");
-          }
-        });
-      });
-    </script>
  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
  
  <script>
@@ -1030,6 +1107,98 @@ document.querySelector('.hamburger-menu').addEventListener('click', function() {
 
 
 new Glide('.glide').mount()
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.video-container');
+            const video = container.querySelector('.video-player');
+            const playButton = container.querySelector('.play-button');
+            const playPauseButton = container.querySelector('.play-pause');
+            const progressBar = container.querySelector('.progress-bar');
+            const progress = container.querySelector('.progress');
+
+            function togglePlay() {
+                if (video.paused) {
+                    video.play();
+                    playPauseButton.textContent = '❚❚';
+                    playButton.style.display = 'none';
+                } else {
+                    video.pause();
+                    playPauseButton.textContent = '▶';
+                    playButton.style.display = 'flex';
+                }
+            }
+
+            function updateProgress() {
+                const percent = (video.currentTime / video.duration) * 100;
+                progress.style.width = `${percent}%`;
+            }
+
+            function scrub(e) {
+                const scrubTime = (e.offsetX / progressBar.offsetWidth) * video.duration;
+                video.currentTime = scrubTime;
+            }
+
+            playButton.addEventListener('click', togglePlay);
+            video.addEventListener('click', togglePlay);
+            playPauseButton.addEventListener('click', togglePlay);
+            video.addEventListener('timeupdate', updateProgress);
+            progressBar.addEventListener('click', scrub);
+        });
+    </script>
+    
+    <script>
+  function updateTime() {
+    const dateElement = document.getElementById('date');
+    const timeElement = document.getElementById('time');
+    const now = new Date();
+
+    // Format the date as 'Day, Month Date, Year'
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = now.toLocaleDateString(undefined, options);
+
+    // Format the time as 'HH:MM:SS AM/PM'
+    timeElement.textContent = now.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  }
+
+  setInterval(updateTime, 1000); // Update every second
+  updateTime(); // Initial call to display the date and time immediately
+</script>
+<script>
+  window.addEventListener("scroll", function() {
+    const header = document.querySelector('.header');
+    const navbar = document.querySelector('.navbar');
+    const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (scrollPosition > 100) {
+        navbar.classList.add("sticky");
+        if (header) {
+          header.style.transform = "translateY(-100%)";
+        }
+    } else {
+        navbar.classList.remove("sticky");
+        if (header) {
+          header.style.transform = "translateY(0)";
+        }
+    }
+});
+
+const header = document.querySelector('.header');
+if (header) {
+  header.style.transition = "transform 0.3s ease";
+}
+
+if (document.querySelector('.hamburger-menu')) {
+  document.querySelector('.hamburger-menu').addEventListener('click', function() {
+    this.classList.toggle('active');
+  });
+}
 </script>
 </body> 
 </html>
